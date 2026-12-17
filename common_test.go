@@ -14,7 +14,7 @@ type testingT interface {
 	Fatalf(format string, args ...any)
 }
 
-func must(t testingT, err error, format string, a ...any) {
+func mustf(t testingT, err error, format string, a ...any) {
 	t.Helper()
 
 	if err != nil {
@@ -34,22 +34,22 @@ func testAgainstGolden[T any](
 
 	if regenerate {
 		data, err := json.MarshalIndent(got, "", "  ")
-		must(t, err, "marshal for storage in %q", goldenPath)
+		mustf(t, err, "marshal for storage in %q", goldenPath)
 
 		// End all files with a newline
 		data = append(data, '\n')
 
 		err = os.WriteFile(goldenPath, data, 0o600)
-		must(t, err, "write golden file %q", goldenPath)
+		mustf(t, err, "write golden file %q", goldenPath)
 	}
 
 	wantData, err := os.ReadFile(goldenPath)
-	must(t, err, "read from golden file %q", goldenPath)
+	mustf(t, err, "read from golden file %q", goldenPath)
 
 	var wantValue T
 
 	err = json.Unmarshal(wantData, &wantValue)
-	must(t, err, "unmarshal data from golden file %q", goldenPath)
+	mustf(t, err, "unmarshal data from golden file %q", goldenPath)
 
 	diff := cmp.Diff(wantValue, got)
 	if diff != "" {

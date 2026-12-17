@@ -7,7 +7,7 @@ import (
 
 var version = "v0.0.0-dev"
 
-func init() {
+func init() { //nolint:gochecknoinits // reads the version once from the build info
 	info, ok := debug.ReadBuildInfo()
 	if !ok {
 		return
@@ -19,6 +19,7 @@ func init() {
 		}
 
 		version = m.Version
+
 		break
 	}
 }
