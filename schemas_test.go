@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ttab/newsdoc"
 	distrevisorschemas "github.com/ttab/dist-revisorschemas"
+	"github.com/ttab/newsdoc"
 	"github.com/ttab/revisor"
 )
 
